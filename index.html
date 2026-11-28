@@ -230,7 +230,8 @@
         </div>
     </div>
     </section>
-
+    
+    <!--Questions-->
     <section id="questions" class="page-section questions-section">
         <header class="questions-header">
         <h2>Questions</h2>
@@ -278,6 +279,10 @@
 
                 <div class="overall-chart-wrapper">
                     <div class="donut-chart" id="overall-donut">
+                        <svg class="donut-svg" viewBox = '0 0 120 120'>
+                            <circle class="donut-track" cx="60" cy="60" r="50"></circle>
+                            <circle class="donut-progress" id="overall-donut-progress" cx="60" cy="60" r="50"></circle>
+                        </svg>
                         <div class="donut-inner">
                             <span id="overall-percentage">0%</span>
                             <small>Accuracy</small>

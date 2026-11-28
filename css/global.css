@@ -3,14 +3,16 @@
 --card-bg:#ffffff;
 --text-main: #333333;
 --text-muted: #71717A;
---purple-text: #5958A6;
+--purple-text: #6160a8;
 --purple-bg: rgba(119, 118, 188, 0.12);
---green-text: #2EAC70;
+--green-text: #3cac76;
 --green-bg: rgba(148, 236, 190, 0.25);
 --blue-text: #2774A6;
 --blue-bg: rgb(39, 116, 166, 0.25);
 --pink-text: #A62E52;
 --pink-bg: rgb(166, 46, 82, 0.12);
+--red: #ef4444;
+--yellow: #f1b141;
 
 /*dark mode*/
 --dark-bg-base: #000000;
