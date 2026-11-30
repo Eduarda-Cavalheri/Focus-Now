@@ -1,0 +1,380 @@
+.study-cycle-section {
+    height: 100%;
+    min-height: 0;
+    gap: 20px;
+}
+
+/*header*/
+.cycle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 16px;
+}
+
+.cycle-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+
+.cycle-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cycle-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+}
+
+.cycle-card {
+    background-color: var(--card-bg);
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.cycle-card h3 {
+    margin: 0;
+    font-size: 1.20rem;
+    color: var(--text-main);
+}
+
+/*left column*/
+.current-cycle-card {
+    min-height: 0;
+    gap: 18px;
+}
+
+.current-cycle-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.cycle-status-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cycle-progress-text {
+    font-size: 0.90rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.next-cycle-btn {
+    background-color: var(--green-text);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.next-cycle-btn:hover {
+    opacity: 0.9;
+}
+
+.next-cycle-btn.hidden {
+    display: none;
+}
+
+/*progress bar*/
+.cycle-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: #eaeaea;
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cycle-progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--purple-text);
+    border-radius: 999px;
+    transition: width 0.4s ease, background-color 0.3s ease;
+}
+
+.cycle-progress-fill.completed {
+    background-color: var(--green-text);
+}
+
+.cycle-subjects-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+}
+
+.cycle-empty {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin: auto;
+}
+
+.cycle-subject-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: var(--bg-color);
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.cycle-subject-row:hover {
+    border-color: var(--purple-text);
+}
+
+.subject-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.subject-status-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #d4d4d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.subject-status-circle.in-progress {
+    border-color: var(--purple-text);
+    background-color: var(--purple-bg);
+}
+
+.subject-status-circle.done {
+    border-color: var(--green-text);
+    background-color: var(--green-text);
+    color: #ffffff;
+}
+
+.subject-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subject-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.subject-hours-badge {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #eaeaea;
+    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.quick-log-btn,
+.delete-subject-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: transparent;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-log-btn:hover {
+    background-color: var(--purple-text);
+    border-color: var(--purple-text);
+    color: #ffffff;
+}
+
+.delete-subject-btn {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.delete-subject-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/*right column*/
+.cycle-info-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    min-height: 0;
+}
+
+.info-card {
+    gap: 18px;
+    flex: 1;
+    justify-content: center;
+    padding: 32px 28px;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+.cycle-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cycle-steps-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.step-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--purple-bg);
+    color: var(--purple-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cycle-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: transparent;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.cycle-select:focus {
+    border-color: var(--purple-text);
+    box-shadow: 0 0 0 2px var(--purple-bg);
+}
+
+/* Dark Mode */
+body.dark-mode .cycle-card {
+    background-color: var(--dark-bg-panel);
+    border-color: var(--dark-border);
+}
+
+body.dark-mode .cycle-card h3,
+body.dark-mode .subject-name {
+    color: var(--dark-text-main);
+}
+
+body.dark-mode .cycle-progress-track {
+    background-color: var(--dark-bg-inner);
+}
+
+body.dark-mode .cycle-subject-row {
+    background-color: var(--dark-bg-inner);
+    border-color: var(--dark-border);
+}
+
+body.dark-mode .subject-status-circle {
+    border-color: var(--dark-bg-hover);
+}
+
+body.dark-mode .subject-status-circle.in-progress {
+    border-color: var(--purple-text);
+}
+
+body.dark-mode .subject-status-circle.done {
+    border-color: var(--green-text);
+}
+
+body.dark-mode .subject-hours-badge {
+    background-color: var(--dark-bg-panel);
+    color: var(--dark-text-main);
+    border: 1px solid var(--dark-border);
+}
+
+body.dark-mode .quick-log-btn,
+body.dark-mode .delete-subject-btn {
+    border-color: var(--dark-border);
+    background-color: var(--dark-bg-panel);
+    color: var(--dark-text-main);
+}
+
+body.dark-mode .quick-log-btn:hover {
+    background-color: var(--purple-text);
+    border-color: var(--purple-text);
+    color: #ffffff;
+}
+
+body.dark-mode .delete-subject-btn {
+    color: var(--dark-text-muted);
+}
+
+body.dark-mode .delete-subject-btn:hover {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+body.dark-mode .cycle-select,
+body.dark-mode .cycle-select option {
+    background-color: var(--dark-bg-inner);
+    border-color: var(--dark-border);
+    color: var(--dark-text-main);
+}

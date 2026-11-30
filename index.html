@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./css/tasks.css">
     <link rel="stylesheet" href="./css/calendar.css">
     <link rel="stylesheet" href="./css/pomodoro.css">
+    <link rel="stylesheet" href="./css/study-cycle.css">
     <link rel="stylesheet" href="./css/questions.css">
 
 </head>
@@ -31,9 +32,9 @@
             <ul>
                 <li><a href="#" class="active" data-target="dashboard" ><img src="/assets/icons/squares-four.svg" alt="Icon" class="nav-icon">Dashboard</a></li>
                 <li><a href="#" data-target="pomodoro"><img src="/assets/icons/timer.svg" alt="Icon" class="nav-icon">Pomodoro</a></li>
+                <li><a href="#" data-target="study-cycle"><img src="/assets/icons/arrows-clockwise.svg" alt="Icon" class="nav-icon">Study Cycle</a></li>
                 <li><a href="#" data-target="questions"><img src="/assets/icons/list-checks.svg" alt="Icon" class="nav-icon">Questions</a></li>
                 <li><a href="#" data-target="mistakes"><img src="/assets/icons/note-pencil.svg" alt="Icon" class="nav-icon">Mistake Journal</a></li>
-                <li><a href="#" data-target="study-cycle"><img src="/assets/icons/arrows-clockwise.svg" alt="Icon" class="nav-icon">Study Cycle</a></li>
                 <li><a href="#" data-target="reviews"><img src="/assets/icons/book-open-text.svg" alt="Icon" class="nav-icon">Reviews</a></li>
                 <li><a href="#" data-target="tasks"><img src="/assets/icons/check-square-offset.svg" alt="Icon" class="nav-icon">Tasks</a></li>
                 <li><a href="#" data-target="calendar"><img src="/assets/icons/calendar-blank.svg" alt="Icon" class="nav-icon">Calendar</a></li>
@@ -47,7 +48,7 @@
     </aside>
 
     <main class="main-content">
-        <section id="dashboard" class="page-section active">
+        <section id="dashboard" class="page-section  active">
         <header class="dashboard-header">
             <div class="header-date-container">
                 <span class="today-badge">Today</span>
@@ -230,6 +231,126 @@
         </div>
     </div>
     </section>
+
+    <!--study cycle-->
+    <section id="study-cycle" class="page-section study-cycle-section">
+        <header class="cycle-header">
+            <h2>Study Cycle</h2>
+
+            <div class="cycle-header-actions">
+                <button id="open-subject-modal-btn" class="secondary-btn">+ Add Subject</button>
+                <button id="open-log-study-modal-btn" class="primary-action-btn">+ Log Study</button>
+            </div>
+        </header>
+
+        <!-- main grid -->
+         <div class="cycle-grid">
+            <!--left column-->
+            <article class="cycle-card current-cycle-card">
+                <div class="current-cycle-top">
+                    <h3>Current Cycle</h3>
+                    <div class="cycle-status-group">
+                        <span id="cycle-progress-text" class="cycle-progress-text">Cycle #1 — 0h of 0h completed</span>
+                        <button id="next-cycle-btn" class="next-cycle-btn hidden">Start Next Cycle</button>
+                    </div>
+                </div>
+
+                <!--horizontal progress bar-->
+                <div class="cycle-progress-track">
+                    <div id="cycle-progress-fill" class="cycle-progress-fill"></div>
+                </div>
+
+                <!--subjects list-->
+                <div id="cycle-subjects-list" class="cycle-subjects-list"></div>
+            </article>
+
+            <!--right column-->
+            <aside class="cycle-info-column">
+                <article class="cycle-card info-card">
+                    <h3>What is a Study Cycle?</h3>
+                    <p>
+                        A study cycle helps you rotate through subjects with fixed hour goals instead of rigid days of the week, ensuring balanced and consistent progress.
+                    </p>
+                </article>
+
+                <article class="cycle-card info-card">
+                    <h3>How to Create a Cycle</h3>
+                    <ol class="cycle-steps-list">
+                        <li>
+                            <span class="step-badge">1</span>
+                            <span>Add subjects to study.</span>
+                        </li>
+                        <li>
+                            <span class="step-badge">2</span>
+                            <span>Define target hours for each.</span>
+                        </li>
+                        <li>
+                            <span class="step-badge">3</span>
+                            <span>Log hours and repeat the cycle.</span>
+                        </li>
+                    </ol>
+                </article>
+            </aside>
+         </div>
+
+         <!-- modal 1: add new subject-->
+          <div id="add-subject-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Add Subject</h3>
+                    <button type="button" class="modal-close-btn" data-close-modal = 'add-subject-modal'>&times;</button>
+                </div>
+
+                <form id="add-subject-form" class="modal-form">
+                    <div class="form-group">
+                        <label for="cycle-subject-name">Subject Name</label>
+                        <input type="text" id="cycle-subject-name" placeholder="e.g., Mathematics, Python..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cycle-target-hours">Target Hours (per cycle)</label>
+                        <input type="number" id="cycle-target-hours" min="0.5" step="0.5" placeholder="4" required>
+                    </div>
+
+                    <p id="subject-form-error" class="form-error hidden"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" class="secondary-btn" data-close-modal="add-subject-modal">Cancel</button>
+                        <button type="submit" class="primary-action-btn">Add Subject</button>
+                    </div>
+                </form>
+            </div>
+          </div>
+
+          <!--modal 2: hours of study-->
+          <div id="log-study-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Log Study Session</h3>
+                    <button type="button" class="modal-close-btn" data-close-modal="log-study-modal">&times;</button>
+                </div>
+
+                <form id="log-study-form" class="modal-form">
+                    <div class="form-group">
+                        <label for="log-study-subject">Subject</label>
+                        <select id="log-study-subject" class="cycle-select" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="log-study-hours">Hours Studied</label>
+                        <input type="number" id="log-study-hours" min="0.5" step="0.5" placeholder="1.5" required>
+                    </div>
+
+                    <p id="log-study-error" class="form-error hidden"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" class="secondary-btn" data-close-modal="log-study-modal">Cancel</button>
+                        <button type="submit" class="primary-action-btn">Save Study</button>
+                    </div>
+                </form>
+            </div>
+          </div>
+    </section>
     
     <!--Questions-->
     <section id="questions" class="page-section questions-section">
@@ -356,10 +477,6 @@
         <h2>Mistake Journal</h2>
     </section>
 
-    <section id="study-cycle" class="page-section">
-        <h2>Study Cycle</h2>
-    </section>
-
     <section id="reviews" class="page-section">
         <h2>Reviews</h2>
     </section>
@@ -383,6 +500,7 @@
     <script src="./js/pomodoro.js" defer></script>
     <script src="https://www.youtube.com/iframe_api"></script>
     <script src="./js/audio.js" defer></script>
+    <script src="./js/study-cycle.js" defer></script>
     <script src="./js/questions.js" defer></script>
 </body>
 </html>
