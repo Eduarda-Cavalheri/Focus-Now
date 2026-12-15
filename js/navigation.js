@@ -28,3 +28,24 @@ navTriggers.forEach(trigger => {
         switchTab(targetId);
     });
 });
+
+// Manual sidebar collapse/expand toggle
+const sidebar = document.querySelector('.sidebar');
+const sidebarToggleBtn = document.getElementById('sidebar-toggle');
+const SIDEBAR_STORAGE_KEY = 'focusnow_sidebar_collapsed';
+
+if (sidebar && sidebarToggleBtn) {
+    const isSavedCollapsed = localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    if (isSavedCollapsed) {
+        sidebar.classList.add('collapsed');
+        sidebarToggleBtn.title = 'Expand sidebar';
+    }
+
+    sidebarToggleBtn.addEventListener('click', function () {
+        const isCollapsed = sidebar.classList.toggle('collapsed');
+
+        sidebarToggleBtn.title = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
+
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, isCollapsed);
+    })
+}

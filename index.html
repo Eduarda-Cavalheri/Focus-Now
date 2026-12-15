@@ -18,37 +18,91 @@
     <link rel="stylesheet" href="./css/pomodoro.css">
     <link rel="stylesheet" href="./css/study-cycle.css">
     <link rel="stylesheet" href="./css/questions.css">
+    <link rel="stylesheet" href="./css/mistakes.css">
 
 </head>
 <body class="dark-mode">
     <aside class="sidebar">
-        <div class="sidebar-header">
+        <div class="sidebar-header-top">
             <h1>FocusNow</h1>
-            <p class="greeting">Welcome back, Maria!</p>
+            <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Collapse sidebar" aria-label="Toggle sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
         </div>
-
+        <p class="greeting">Welcome back, Maria!</p>
+        
         <nav class="sidebar-nav">
             <span class="nav-title">Navigation</span>
             <ul>
-                <li><a href="#" class="active" data-target="dashboard" ><img src="/assets/icons/squares-four.svg" alt="Icon" class="nav-icon">Dashboard</a></li>
-                <li><a href="#" data-target="pomodoro"><img src="/assets/icons/timer.svg" alt="Icon" class="nav-icon">Pomodoro</a></li>
-                <li><a href="#" data-target="study-cycle"><img src="/assets/icons/arrows-clockwise.svg" alt="Icon" class="nav-icon">Study Cycle</a></li>
-                <li><a href="#" data-target="questions"><img src="/assets/icons/list-checks.svg" alt="Icon" class="nav-icon">Questions</a></li>
-                <li><a href="#" data-target="mistakes"><img src="/assets/icons/note-pencil.svg" alt="Icon" class="nav-icon">Mistake Journal</a></li>
-                <li><a href="#" data-target="reviews"><img src="/assets/icons/book-open-text.svg" alt="Icon" class="nav-icon">Reviews</a></li>
-                <li><a href="#" data-target="tasks"><img src="/assets/icons/check-square-offset.svg" alt="Icon" class="nav-icon">Tasks</a></li>
-                <li><a href="#" data-target="calendar"><img src="/assets/icons/calendar-blank.svg" alt="Icon" class="nav-icon">Calendar</a></li>
-                <li><a href="#" data-target="progress"><img src="/assets/icons/chart-line-up.svg" alt="Icon" class="nav-icon">Progress</a></li>
+                <li>
+                    <a href="#" class="active" data-target="dashboard" title="Dashboard">
+                        <img src="/assets/icons/squares-four.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="pomodoro" title="Pomodoro">
+                        <img src="/assets/icons/timer.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Pomodoro</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="study-cycle" title="Study Cycle">
+                        <img src="/assets/icons/arrows-clockwise.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Study Cycle</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="questions" title="Questions">
+                        <img src="/assets/icons/list-checks.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Questions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="mistakes" title="Mistake Journal">
+                        <img src="/assets/icons/note-pencil.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Mistake Journal</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="reviews" title="Reviews">
+                        <img src="/assets/icons/book-open-text.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Reviews</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="tasks" title="Tasks">
+                        <img src="/assets/icons/check-square-offset.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Tasks</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="calendar" title="Calendar">
+                        <img src="/assets/icons/calendar-blank.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="progress" title="Progress">
+                        <img src="/assets/icons/chart-line-up.svg" alt="Icon" class="nav-icon">
+                        <span class="nav-text">Progress</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
         <div class="sidebar-footer">
-            <button class="theme-toggle"><img src="/assets/icons/moon.svg" alt="Icon" class="nav-icon">Dark Mode/Light Mode</button>
+            <button class="theme-toggle">
+                <img src="/assets/icons/moon.svg" alt="Theme icon" class="nav-icon">
+                <span class="nav-text">Dark Mode/Light Mode</span>
+            </button>
         </div>
     </aside>
 
     <main class="main-content">
-        <section id="dashboard" class="page-section  active">
+        <section id="dashboard" class="page-section active">
         <header class="dashboard-header">
             <div class="header-date-container">
                 <span class="today-badge">Today</span>
@@ -473,8 +527,129 @@
     </div>
     </section>
 
-    <section id="mistakes" class="page-section">
-        <h2>Mistake Journal</h2>
+    <section id="mistakes" class="page-section mistakes-section">
+        <header class="mistakes-header">
+            <h2>Mistake Journal</h2>
+
+            <div class="mistakes-view-tabs" id="mistakes-view-tabs">
+                <button type="button" class="view-tab-btn active" data-view="review">Flashcard Review</button>
+                <button type="button" class="view-tab-btn" data-view="all">All Mistakes</button>
+            </div>
+
+            <div class="mistakes-header-actions">
+                <select id="mistake-subject-filter" class="mistake-select" aria-label="Filter by subject">
+                    <option value="all">All Subjects</option>
+                </select>
+                <button type="button" id="open-mistake-modal-btn" class="primary-action-btn">+ New Mistake</button>
+            </div>
+        </header>
+
+        <div class="mistakes-stats-strip">
+            <div class="stat-pill">
+                <span>Logged:</span>
+                <strong id="stat-logged">0</strong>
+            </div>
+            <div class="stat-pill stat-pill-review">
+                <span>To Review:</span>
+                <strong id="stat-review">0</strong>
+            </div>
+            <div class="stat-pill stat-pill-mastered">
+                <span>Mastered:</span>
+                <strong id="stat-mastered">0</strong>
+            </div>
+        </div>
+        <!--Flashcard review-->
+        <div id="mistakes-review-view" class="mistakes-split-view">
+            <!--left column-->
+            <article class="m-card decks-card">
+                <div class="m-card-header">
+                    <h3>Flashcard Decks</h3>
+                    <span class="m-card-subtitle">Click a subject to focus</span>
+                </div>
+                <div id="mistake-decks-list" class="decks-list"></div>
+            </article>
+
+            <!--right column-->
+            <article class="m-card flashcard-card">
+                <div class="m-card-header">
+                    <h3>Quick Flashcard Review</h3>
+                    <span id="flashcard-counter" class="m-card-subtitle">O cards due</span>
+                </div>
+                <div id="flashcard-stage" class="flashcard-stage"></div>
+            </article>
+        </div>
+
+        <!--all mistakes-->
+        <div id="mistakes-all-view" class="m-card all-mistakes-view hidden">
+            <div class="all-mistakes-toolbar">
+                <input type="text" id="mistake-search-input" class="mistake-search-input" placeholder="Search by topic, question, or tip...">
+                <div class="status-filters" id="mistake-status-filters">
+                    <button type="button" class="filter-pill active" data-status="all">All</button>
+                    <button type="button" class="filter-pill" data-status="review">To Review</button>
+                    <button type="button" class="filter-pill" data-status="mastered">Mastered</button>
+                </div>
+            </div>
+            <div id="all-mistakes-list" class="all-mistakes-list"></div>
+        </div>
+
+        <!--modal 1:add new mistake-->
+        <div id="mistake-modal-overlay" class="modal-overlay hidden">
+            <div class="modal-card mistake-modal-card">
+                <div class="modal-header">
+                    <h3>Add New Mistake</h3>
+                    <button type="button" id="close-mistake-modal-btn" class="modal-close-btn">&times;</button>
+                </div>
+
+                <form id="mistake-form" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="m-subject">Subject</label>
+                        <input type="text" id="m-subject" placeholder="e.g., Mathematics, Python..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m-topic">Topic</label>
+                        <input type="text" id="m-topic" placeholder="e.g., Functions, Loops..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="m-subtopic">Sub-topic (optional)</label>
+                    <input type="text" id="m-subtopic" placeholder="e.g., Quadratic vertex, List comprehension...">
+                </div>
+
+                <div class="form-group">
+                    <label for="m-question">What was the question asking?</label>
+                    <textarea id="m-question" rows="2" placeholder="Summarize the question or problem..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="m-wrong">What did I get wrong?</label>
+                        <textarea id="m-wrong" rows="2" placeholder="Explain your mistake..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="m-correct">Correct answer</label>
+                        <textarea id="m-correct" rows="2" placeholder="Write the right solution..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="m-tip">Tip to not miss it again (optional)</label>
+                    <input type="text" id="m-tip" placeholder="e.g., Always check the sign of b in -b/2a">
+                </div>
+
+                <div class="form-group">
+                    <label for="m-comment">Comment (optional)</label>
+                    <input type="text" id="m-comment" placeholder="Extra notes or exam source...">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-mistake-btn" class="secondary-btn">Cancel</button>
+                    <button type="submit" class="primary-action-btn">Save Mistake</button>
+                </div>
+            </form>
+            </div>
+        </div>
     </section>
 
     <section id="reviews" class="page-section">
@@ -502,5 +677,6 @@
     <script src="./js/audio.js" defer></script>
     <script src="./js/study-cycle.js" defer></script>
     <script src="./js/questions.js" defer></script>
+    <script src="./js/mistakes.js" defer></script>
 </body>
 </html>
